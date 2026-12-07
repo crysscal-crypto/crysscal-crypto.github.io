@@ -74,7 +74,7 @@ section{padding:96px 0;position:relative}
 .intro-sez{color:var(--tenue);max-width:62ch;margin:0 0 44px;font-size:17px}
 
 /* Hero */
-.hero{padding:110px 0 80px;min-height:88vh;display:flex;align-items:center}
+.hero{padding:36px 0 80px;min-height:auto;display:flex;align-items:flex-start}
 .hero #onde{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
 .hero .azioni{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .numeri{display:flex;flex-wrap:wrap;gap:34px;margin-top:56px}
@@ -183,7 +183,7 @@ section{padding:96px 0;position:relative}
 .testo-lungo p{color:var(--tenue);font-size:17px;max-width:72ch}
 
 /* Globo e benvenuto multilingua */
-.saluto{display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.saluto{display:flex;align-items:center;gap:22px;margin-bottom:22px}
 .saluto canvas{width:150px;height:150px;flex:0 0 150px;position:relative}
 .saluto .parola{font:800 clamp(26px,4vw,40px)/1.1 Archivo,sans-serif;min-height:1.2em;transition:opacity .5s,transform .5s}
 .saluto .parola.esce{opacity:0;transform:translateY(-12px)}
@@ -200,7 +200,7 @@ section{padding:96px 0;position:relative}
   .menu a,.menu a:not(.bottone){display:block;padding:14px 0;border-bottom:1px solid var(--linea);font-size:17px}
   .menu .bottone{margin-top:14px;justify-content:center;border-bottom:0}
   .marchio img{height:46px}
-  .hero{min-height:auto;padding:60px 0 60px}
+  .hero{min-height:auto;padding:24px 0 60px}
   section{padding:68px 0}
   .numeri{gap:22px}
 }
