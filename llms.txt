@@ -1,0 +1,17 @@
+# Nightwave Studio
+
+> Nightwave Studio è una software house indipendente italiana (Carpi, Modena) che sviluppa app Android e software per Windows. Le app funzionano offline quando possibile e non chiedono account: i dati restano sul dispositivo dell'utente.
+
+Contatto: info@nightwavestudio.it
+
+## Software
+
+- [IntegroAgents](https://nightwavestudio.it/software/integroagents/): app CRM Android per agenti di commercio plurimandatari. Clienti, giro visite ordinato dal cliente più vicino, agenda, ordini e note vocali, fatturato e provvigioni per mandante, spese, mappa clienti, statistiche, backup Excel. Offline, senza account. Gratis su Google Play con funzioni Premium in abbonamento. Download: https://play.google.com/store/apps/details?id=com.integroagents.crm
+- [My VibeOn](https://play.google.com/store/apps/details?id=com.cristian.vibeon): app Android con radio FM e stazioni online da tutto il mondo, lettore musicale e modalità DJ.
+- [AntivirusScout](https://www.antivirusscout.com/): sito che confronta antivirus e VPN con un quiz gratuito di 4 domande, in 9 lingue.
+- PC Nuovo: programma gratuito per Windows di pulizia del PC (file inutili, duplicati, residui), scaricabile da antivirusscout.com.
+
+## Pagine
+
+- [Home](https://nightwavestudio.it/)
+- [Privacy](https://nightwavestudio.it/privacy/)

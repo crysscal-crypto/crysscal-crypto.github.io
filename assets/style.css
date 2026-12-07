@@ -155,3 +155,29 @@ section{padding:96px 0;position:relative}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .appare{opacity:1;transform:none}
 }
+
+/* Pagine software (landing) */
+.briciole{font-size:14px;color:var(--tenue);margin-bottom:26px}
+.briciole a{color:var(--tenue)}.briciole a:hover{color:var(--ciano)}
+.testa-app{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.testa-app img{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 40px -12px rgba(59,91,255,.7)}
+.funzioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.funzioni .valore h3{font-size:18px}
+.passi{counter-reset:p;display:grid;gap:18px;list-style:none;padding:0;margin:0}
+.passi li{counter-increment:p;display:flex;gap:18px;align-items:flex-start;background:var(--carta);border:1px solid var(--linea);border-radius:var(--raggio);padding:22px}
+.passi li::before{content:counter(p);flex:0 0 44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font:800 20px Archivo,sans-serif}
+.passi strong{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
+.passi span{color:var(--tenue)}
+.tabella{width:100%;border-collapse:collapse;background:var(--carta);border:1px solid var(--linea);border-radius:var(--raggio);overflow:hidden;font-size:15px}
+.tabella th,.tabella td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--linea)}
+.tabella th{font-family:Archivo,sans-serif;color:var(--testo)}
+.tabella td{color:var(--tenue)}
+.tabella td:nth-child(2){color:var(--testo);font-weight:600}
+.scorri-x{overflow-x:auto}
+.faq details{background:var(--carta);border:1px solid var(--linea);border-radius:16px;padding:0 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font:700 17px Archivo,sans-serif;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ciano);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--tenue)}
+.testo-lungo p{color:var(--tenue);font-size:17px;max-width:72ch}
