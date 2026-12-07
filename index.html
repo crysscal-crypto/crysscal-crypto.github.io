@@ -74,12 +74,13 @@
     <a href="/" class="marchio" aria-label="Nightwave Studio, home">
       <img src="/assets/logo-nightwave.webp" alt="Nightwave Studio" width="900" height="458">
     </a>
-    <nav class="menu" aria-label="Menu principale">
-      <a href="#software">Software</a>
+    <button class="hamburger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <a href="/software/">Software</a>
       <a href="#integroagents">IntegroAgents</a>
       <a href="#studio">Lo studio</a>
       <a href="#contatti">Contatti</a>
-      <a href="#software" class="bottone piccolo">Scopri le app</a>
+      <a href="/software/" class="bottone piccolo">Scopri le app</a>
     </nav>
   </div>
 </header>
@@ -89,11 +90,15 @@
   <section class="hero">
     <canvas id="onde" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="occhiello"><i></i>Software house indipendente · Italia</p>
+      <div class="saluto">
+        <canvas id="globo" width="300" height="300" aria-hidden="true"></canvas>
+        <div aria-live="off"><span class="parola" id="benvenuto" lang="it">Benvenuto</span><span class="lingua" id="lingua">Italiano</span></div>
+      </div>
+      <p class="occhiello"><i></i>Software house indipendente · Made in Italy</p>
       <h1>App che lavorano<br><span class="gradiente">mentre tu vivi.</span></h1>
       <p class="sottotitolo">Nightwave Studio crea app Android e software per Windows pensati per problemi veri: lavoro sul campo, musica, auto, risparmio e sicurezza. Semplici, veloci, rispettosi dei tuoi dati.</p>
       <div class="azioni">
-        <a href="#software" class="bottone">Esplora i software →</a>
+        <a href="/software/" class="bottone">Esplora i software →</a>
         <a href="https://play.google.com/store/apps/dev?id=6212052345369864200" class="bottone vuoto" target="_blank" rel="noopener">Tutte le app su Google Play</a>
       </div>
       <div class="numeri">
@@ -185,9 +190,7 @@
             <div><h3>Subito Carburanti</h3><div class="tipo">Android · Auto</div></div>
           </div>
           <p>Trova il distributore più conveniente vicino a te: prezzi aggiornati di benzina, diesel, GPL e metano su mappa.</p>
-          <div class="piede">
-            <a href="https://play.google.com/store/apps/dev?id=6212052345369864200" class="bottone piccolo" target="_blank" rel="noopener">Google Play</a>
-          </div>
+          <div class="piede"><span class="etichetta">Presto su Google Play</span></div>
         </article>
 
         <article class="scheda appare" data-tipo="android">
@@ -196,9 +199,7 @@
             <div><h3>Garage Book</h3><div class="tipo">Android · Auto e moto</div></div>
           </div>
           <p>Il libretto digitale dei tuoi veicoli: manutenzioni, scadenze e spese sempre sotto controllo.</p>
-          <div class="piede">
-            <a href="https://play.google.com/store/apps/dev?id=6212052345369864200" class="bottone piccolo" target="_blank" rel="noopener">Google Play</a>
-          </div>
+          <div class="piede"><span class="etichetta">Presto su Google Play</span></div>
         </article>
 
         <article class="scheda appare" data-tipo="web">
@@ -288,7 +289,7 @@
           <li><a href="/software/integroagents/">IntegroAgents</a></li>
           <li><a href="https://play.google.com/store/apps/details?id=com.cristian.vibeon" target="_blank" rel="noopener">My VibeOn</a></li>
           <li><a href="https://www.antivirusscout.com/" target="_blank" rel="noopener">AntivirusScout</a></li>
-          <li><a href="#software">Tutti i software</a></li>
+          <li><a href="/software/">Tutti i software</a></li>
         </ul>
       </div>
       <div>
