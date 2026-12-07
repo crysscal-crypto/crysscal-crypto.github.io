@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GhostPin – Fake GPS Location per Android, senza root</title>
+<meta name="description" content="GhostPin imposta una posizione GPS fittizia sul tuo Android, senza root: mappa con satellite, ricerca luoghi, movimento realistico, preferiti, programmazione oraria e widget.">
+<link rel="canonical" href="https://nightwavestudio.it/software/ghostpin/">
+<meta name="theme-color" content="#0a061a">
+<link rel="icon" type="image/webp" href="img/logo.webp">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GhostPin">
+<meta property="og:title" content="GhostPin – Fake GPS Location per Android">
+<meta property="og:description" content="Scegli un punto sulla mappa e il telefono si comporta come se fossi lì. Senza root, con movimento realistico e programmazione oraria.">
+<meta property="og:url" content="https://nightwavestudio.it/software/ghostpin/">
+<meta property="og:image" content="https://nightwavestudio.it/software/ghostpin/img/og.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "GhostPin - Fake GPS Location",
+      "alternateName": "GhostPin",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "App Android per impostare una posizione GPS fittizia senza root: mappa OpenStreetMap con vista standard, satellite e rilievo, ricerca di indirizzi e luoghi, movimento realistico (jitter), preferiti, programmazione oraria, widget e riquadro nelle Impostazioni rapide, funzionamento in background.",
+      "url": "https://nightwavestudio.it/software/ghostpin/",
+      "image": "https://nightwavestudio.it/software/ghostpin/img/logo.webp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Gratis con pubblicità; acquisto in-app una tantum per rimuovere la pubblicità." },
+      "publisher": { "@type": "Organization", "name": "Nightwave Studio", "url": "https://nightwavestudio.it/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Nightwave Studio", "item": "https://nightwavestudio.it/" },
+        { "@type": "ListItem", "position": 2, "name": "Software", "item": "https://nightwavestudio.it/software/" },
+        { "@type": "ListItem", "position": 3, "name": "GhostPin", "item": "https://nightwavestudio.it/software/ghostpin/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "GhostPin richiede il root?", "acceptedAnswer": { "@type": "Answer", "text": "No. GhostPin usa la funzione di Android \"Seleziona app di posizione fittizia\" nelle Opzioni sviluppatore: il root non serve." } },
+        { "@type": "Question", "name": "GhostPin è gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, è gratis con pubblicità. Puoi rimuovere la pubblicità con un acquisto in-app una tantum." } },
+        { "@type": "Question", "name": "Funziona in background?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Con la notifica fissa GhostPin continua a funzionare anche ad app chiusa." } },
+        { "@type": "Question", "name": "Come lo attivo e lo fermo velocemente?", "acceptedAnswer": { "@type": "Answer", "text": "Con il widget nella schermata home o con il riquadro nelle Impostazioni rapide (la tendina delle notifiche), senza aprire l'app." } },
+        { "@type": "Question", "name": "Posso farlo partire a un orario preciso?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, con la programmazione oraria la posizione fittizia si attiva e si disattiva da sola agli orari che scegli." } },
+        { "@type": "Question", "name": "Funziona su iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "No, GhostPin è disponibile solo per Android." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0a061a;--bg2:#120a2e;--card:rgba(255,255,255,.045);--line:rgba(180,160,255,.16);
+  --txt:#f1edff;--mut:#b3a9d6;--vio:#8b5cff;--neo:#7cff6b;--cya:#3ee8ff;--ora:#ff8a3d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 Sora,system-ui,sans-serif;color:var(--txt);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--cya)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--neo);outline-offset:3px;border-radius:10px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.12;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(30px,5vw,54px)}
+h2{font-size:clamp(23px,3.2vw,34px);margin-bottom:10px}
+h3{font-size:17px;font-weight:700}
+.glow{color:var(--neo);text-shadow:0 0 24px rgba(124,255,107,.55)}
+.sub{color:var(--mut);font-size:clamp(15px,1.6vw,18px);max-width:52ch}
+.intro{color:var(--mut);max-width:60ch;margin:0 0 30px}
+section{padding:clamp(56px,8vw,96px) 0;position:relative}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--neo);border:1px solid rgba(124,255,107,.35);border-radius:30px;padding:7px 13px;margin-bottom:16px;background:rgba(124,255,107,.06)}
+
+/* griglia di mappa + nebbia */
+.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(800px 500px at 80% 0,rgba(139,92,255,.28),transparent 60%),
+   radial-gradient(700px 500px at 0 60%,rgba(62,232,255,.12),transparent 60%),
+   linear-gradient(rgba(139,92,255,.07) 1px,transparent 1px) 0 0/48px 48px,
+   linear-gradient(90deg,rgba(139,92,255,.07) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(10,6,26,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.top-l{display:flex;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
+.back:hover{color:var(--txt);border-color:var(--neo)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:800;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:10px}
+@media(max-width:600px){.back .t{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 16px Sora,sans-serif;text-decoration:none;color:#0a061a;background:var(--neo);border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(124,255,107,.4),0 12px 34px -10px rgba(124,255,107,.6);transition:transform .2s;text-align:center}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+.btn.soon{background:transparent;color:var(--neo);box-shadow:inset 0 0 0 2px var(--neo)}
+.soon-note{color:var(--mut);font-size:14px;margin-top:10px}
+
+/* hero */
+.hero{padding:44px 0 70px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-logo{width:84px;height:84px;border-radius:22px;margin-bottom:20px;box-shadow:0 0 40px rgba(139,92,255,.6);animation:fluttua 5s ease-in-out infinite}
+@keyframes fluttua{50%{transform:translateY(-8px)}}
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.radar{position:absolute;width:min(460px,90vw);aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(124,255,107,.18) 0 1px,transparent 1px 46px)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(124,255,107,.35),transparent 25%);animation:giro 4s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.phone{position:relative;width:min(250px,64vw);border-radius:34px;padding:8px;background:#140c30;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px -30px rgba(139,92,255,.8)}
+.phone img{border-radius:26px;width:100%;height:auto}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr}.stage{min-height:min(440px,110vw)}.hero{padding-top:28px}}
+
+/* funzioni */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(124,255,107,.5);transform:translateY(-3px)}
+.card p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;background:rgba(139,92,255,.22);border:1px solid rgba(139,92,255,.45)}
+.ico svg{width:23px;height:23px;stroke:var(--neo);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* screen */
+.screens{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.screens figure{margin:0;width:min(250px,80vw)}
+.screens figcaption{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+
+/* passi */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.step{counter-increment:p;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px 22px}
+.step::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:14px;font-weight:800;font-size:19px;color:#0a061a;background:var(--neo);box-shadow:0 0 20px rgba(124,255,107,.6)}
+.step p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.step code{font-family:inherit;color:var(--cya)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.faq{max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--neo);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--mut)}
+
+.final{text-align:center;border-radius:26px;padding:56px 20px;border:1px solid rgba(124,255,107,.3);background:radial-gradient(500px 260px at 50% 0,rgba(139,92,255,.35),transparent 70%),var(--card)}
+.final img{width:96px;height:96px;border-radius:24px;margin:0 auto 18px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 120px;color:var(--mut);font-size:14.5px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:flex-start}
+footer a{color:var(--mut)}footer a:hover{color:var(--neo)}
+.warn{margin-top:22px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.07);color:#ffd2b3;font-size:14px}
+.legal{font-size:13px;opacity:.8;margin-top:16px}
+
+.sticky-m{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,6,26,.94);border-top:1px solid var(--line);display:none}
+.sticky-m .btn{width:100%}
+@media(max-width:760px){.sticky-m{display:block}.top .btn.sm{display:none}}
+@media(max-width:380px){.w{padding:0 14px}}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="fog" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="w">
+    <div class="top-l">
+      <a class="back" href="/software/" aria-label="Torna a tutti i software"><span aria-hidden="true">←</span><span class="t">Tutti i software</span></a>
+      <a class="brand" href="#top"><img src="img/logo.webp" alt="Logo GhostPin" width="38" height="38">GhostPin</a>
+    </div>
+    <a class="btn sm play" data-pos="header" href="#scarica">Scarica gratis</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="w">
+      <div>
+        <img class="hero-logo" src="img/logo.webp" alt="Icona di GhostPin" width="84" height="84">
+        <span class="tag">Fake GPS Location · Android</span>
+        <h1>Sei qui. <span class="glow">Ma il telefono ti vede altrove.</span></h1>
+        <p class="sub">GhostPin imposta una posizione GPS fittizia sul tuo Android. Scegli un punto sulla mappa e il telefono si comporta come se fossi lì. Senza root.</p>
+        <div id="scarica" style="margin-top:28px">
+          <a class="btn play" data-pos="hero" href="#scarica">Scarica su Google Play</a>
+          <p class="soon-note play-note"></p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="radar" aria-hidden="true"></div>
+        <div class="phone"><img src="img/screen-2.webp" alt="GhostPin attivo con il pin verde su una mappa di città e il tasto Ferma" width="640" height="1153" fetchpriority="high"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funzioni">
+    <div class="w">
+      <div class="rv"><span class="tag">Funzioni</span>
+      <h2>Tutto per spostarti <span class="glow">con un tocco</span></h2>
+      <p class="intro">Una mappa precisa, una posizione credibile e i comandi sempre a portata di dito.</p></div>
+      <div class="grid">
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2z"/><path d="M9 3v16M15 5v16"/></svg></div><h3>Mappa in 3 viste</h3><p>OpenStreetMap con vista standard, satellite e rilievo.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Cerca in tutto il mondo</h3><p>Trovi indirizzi, città e luoghi ovunque.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Pin di precisione</h3><p>Il pin resta al centro: sposti la mappa e lo posizioni esattamente dove vuoi.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg></div><h3>Movimento realistico</h3><p>Piccoli spostamenti casuali intorno al punto: la posizione sembra naturale, non ferma.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div><h3>Preferiti</h3><p>Salva i luoghi che usi spesso e richiamali con un tocco.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Programmazione oraria</h3><p>La posizione fittizia si attiva e si disattiva da sola agli orari che scegli.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>Widget e Impostazioni rapide</h3><p>Avvii e fermi GhostPin dalla home o dalla tendina delle notifiche, senza aprire l'app.</p></div>
+        <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></div><h3>Sempre attivo</h3><p>Funziona in background con una notifica fissa, anche ad app chiusa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="rv"><span class="tag">Screenshot</span>
+      <h2>Com'è <span class="glow">fatta</span></h2></div>
+      <div class="screens">
+        <figure class="phone rv"><img src="img/screen-1.webp" alt="Mappa standard con pin rosso, coordinate, piccoli spostamenti e tasto Attiva qui" width="640" height="1153" loading="lazy"></figure>
+        <figure class="phone rv"><img src="img/screen-3.webp" alt="Vista satellite con il pin su una città" width="640" height="1153" loading="lazy"></figure>
+        <figure class="phone rv"><img src="img/screen-2.webp" alt="Posizione fittizia attiva con il tasto Ferma e Sposta qui senza fermare" width="640" height="1153" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="come">
+    <div class="w">
+      <div class="rv"><span class="tag">Come funziona</span>
+      <h2>Pronto in <span class="glow">tre passi</span></h2></div>
+      <div class="steps">
+        <div class="step rv"><h3>Installa e sblocca</h3><p>Installa GhostPin e attiva le <code>Opzioni sviluppatore</code> sul telefono.</p></div>
+        <div class="step rv"><h3>Scegli GhostPin</h3><p>In Opzioni sviluppatore apri <code>Seleziona app di posizione fittizia</code> e scegli GhostPin.</p></div>
+        <div class="step rv"><h3>Pin e via</h3><p>Scegli il punto sulla mappa e premi <code>Avvia</code>. Fatto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="w">
+      <div class="rv"><span class="tag">Domande frequenti</span>
+      <h2>Domande <span class="glow">frequenti</span></h2></div>
+      <div class="faq">
+        <details open><summary>Serve il root?</summary><p>No. GhostPin usa la funzione di Android "Seleziona app di posizione fittizia" nelle Opzioni sviluppatore: il root non serve.</p></details>
+        <details><summary>È gratis?</summary><p>Sì, è gratis con pubblicità. Puoi rimuovere la pubblicità con un acquisto in-app una tantum.</p></details>
+        <details><summary>Funziona in background?</summary><p>Sì. Con la notifica fissa GhostPin continua a funzionare anche ad app chiusa.</p></details>
+        <details><summary>Come lo attivo e lo fermo velocemente?</summary><p>Con il widget nella schermata home o con il riquadro nelle Impostazioni rapide, senza aprire l'app.</p></details>
+        <details><summary>Posso farlo partire a un orario preciso?</summary><p>Sì, con la programmazione oraria la posizione fittizia si attiva e si disattiva da sola agli orari che scegli.</p></details>
+        <details><summary>Funziona su iPhone?</summary><p>No, GhostPin è disponibile solo per Android.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="final rv">
+        <img src="img/logo.webp" alt="" width="96" height="96" loading="lazy">
+        <h2>Diventa un <span class="glow">fantasma.</span></h2>
+        <p class="sub" style="margin:0 auto 26px">Scarica GhostPin gratis e sposta la tua posizione dove vuoi, con un tocco.</p>
+        <a class="btn play" data-pos="final" href="#scarica">Scarica su Google Play</a>
+        <p class="soon-note play-note"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="w">
+    <div class="row">
+      <a class="brand" href="#top"><img src="img/logo.webp" alt="Logo GhostPin" width="38" height="38" loading="lazy">GhostPin</a>
+      <div>
+        <a href="https://sites.google.com/view/ghost-pin" target="_blank" rel="noopener">Informativa privacy</a> ·
+        <a href="mailto:info@nightwavestudio.it">info@nightwavestudio.it</a> ·
+        <a href="https://nightwavestudio.it/">Nightwave Studio</a>
+      </div>
+    </div>
+    <p class="warn">GhostPin è pensato per test, sviluppo e privacy. L'utente è responsabile dell'uso conforme ai termini delle app e alle leggi vigenti.</p>
+    <p class="legal">© 2026 Nightwave Studio · P.IVA 02646020368 · <a href="/note-legali/" rel="nofollow">Note legali</a><br>Google Play e il logo Google Play sono marchi di Google LLC.</p>
+  </div>
+</footer>
+
+<div class="sticky-m"><a class="btn play" data-pos="sticky" href="#scarica">Scarica su Google Play</a></div>
+
+<script>
+(function(){
+  /* Quando l'app è pubblicata, incolla qui il link del Play Store (es. https://play.google.com/store/apps/details?id=...) */
+  var PLAY_URL='';
+  document.querySelectorAll('a.play').forEach(function(a){
+    if(PLAY_URL){
+      a.href=PLAY_URL+(PLAY_URL.indexOf('?')>-1?'&':'?')+'referrer=utm_source%3Dlanding%26utm_medium%3D'+(a.dataset.pos||'web')+'%26utm_campaign%3Dghostpin';
+      a.target='_blank';a.rel='noopener';
+    } else {
+      a.textContent=a.classList.contains('sm')?'In arrivo':'Presto su Google Play';
+      a.classList.add('soon');a.href='mailto:info@nightwavestudio.it?subject=Avvisami%20quando%20esce%20GhostPin';
+    }
+  });
+  if(!PLAY_URL)document.querySelectorAll('.play-note').forEach(function(p){p.textContent='In arrivo su Google Play. Scrivici e ti avvisiamo appena è disponibile.'});
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(v){v.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>

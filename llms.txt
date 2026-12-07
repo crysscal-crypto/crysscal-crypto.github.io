@@ -10,6 +10,7 @@ Contatto: info@nightwavestudio.it
 - [My VibeOn](https://nightwavestudio.it/software/myvibeon/): app Android gratuita (con pubblicità) con migliaia di radio online da tutto il mondo, riproduzione MP3, DJ Mode, Automix, registrazione radio, tracking allenamento con GPS, sleep timer, screensaver ambient, ascolto a schermo spento, compatibile con Android Auto. Solo Android; da iPhone si ascolta su https://myvibeon.com. Download: https://play.google.com/store/apps/details?id=com.cristian.vibeon
 - [AntivirusScout](https://www.antivirusscout.com/): sito che confronta antivirus e VPN con un quiz gratuito di 4 domande, in 9 lingue.
 - PC Nuovo: programma gratuito per Windows di pulizia del PC (file inutili, duplicati, residui), scaricabile da antivirusscout.com.
+- [GhostPin](https://nightwavestudio.it/software/ghostpin/): app Android per impostare una posizione GPS fittizia senza root (Opzioni sviluppatore). Mappa OpenStreetMap standard/satellite/rilievo, ricerca luoghi, movimento realistico, preferiti, programmazione oraria, widget e Impostazioni rapide, background. Gratis con pubblicità rimovibile una tantum. In arrivo su Google Play.
 
 ## Pagine
 
