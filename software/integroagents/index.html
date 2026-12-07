@@ -149,6 +149,9 @@ section{padding:clamp(52px,7vw,80px) 0;position:relative}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phone.sm{width:min(230px,62vw)}
 .hero-banner{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(42,140,255,.6)}
+.shot{width:min(270px,64vw);height:auto;margin:0 auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(42,140,255,.6)}
+.ph.duo{display:flex;gap:14px;justify-content:center}
+.ph.duo .shot{width:min(220px,42vw);margin:0}
 .feat.solo{grid-template-columns:1fr}
 .feat.solo ul{columns:2;column-gap:40px}
 @media(max-width:700px){.feat.solo ul{columns:1}}
@@ -163,6 +166,7 @@ section{padding:clamp(52px,7vw,80px) 0;position:relative}
 @media(max-width:760px){.founders{grid-template-columns:1fr;padding:22px}}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
 .card p{margin:8px 0 0;color:var(--mut);font-size:15.5px}
 .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,rgba(79,227,208,.22),rgba(42,140,255,.22));border:1px solid rgba(255,255,255,.14)}
@@ -257,10 +261,7 @@ footer .nw img{height:46px;width:auto;margin-top:6px}
         <div class="qr"><img src="img/qr-play.svg" alt="QR code per scaricare IntegroAgents da Google Play" width="88" height="88"><span>Sei al PC? Inquadra il QR<br>con il telefono Android</span></div>
       </div>
       <div class="hero-vis">
-        <div class="phone" id="hero-phone" hidden><div class="screen" data-name="04_home">
-          <img src="img/04_home.webp" alt="Home di IntegroAgents con fatturato totale, fatturato del mese per azienda e obiettivi" width="1080" height="2340" fetchpriority="high" onload="document.getElementById('hero-phone').hidden=false;document.getElementById('hero-banner').remove()" onerror="this.closest('.phone').remove()">
-        </div></div>
-        <img id="hero-banner" class="hero-banner" src="/assets/app/integroagents-banner.webp" alt="Schermate di IntegroAgents: dashboard con fatturato e provvigioni, clienti, mappa e appuntamenti" width="1200" height="671">
+        <img class="hero-banner" src="/assets/app/integroagents-banner.webp" alt="Schermate di IntegroAgents: dashboard con fatturato e provvigioni, clienti, mappa e appuntamenti" width="1200" height="671" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -302,7 +303,7 @@ footer .nw img{height:46px;width:auto;margin-top:6px}
     <div class="w">
       <div class="rv"><span class="tag">La soluzione</span>
       <h2>Cinque motivi per cui <span class="g">è fatto per te</span></h2></div>
-      <div class="grid">
+      <div class="grid g5">
         <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg></div><h3>Funziona offline</h3><p>In macchina, in capannone, in zone senza campo. I dati stanno sul tuo telefono, non sul server di altri.</p></div>
         <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>Per plurimandatari</h3><p>Più aziende mandanti, con fatturato e provvigioni separati per ognuna.</p></div>
         <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Fatto da un agente</h3><p>Chi l'ha sviluppato fa questo mestiere: l'app nasce dal lavoro vero sul campo.</p></div>
@@ -320,13 +321,13 @@ footer .nw img{height:46px;width:auto;margin-top:6px}
       <div class="feat rv">
         <div><h3>Clienti sempre sotto controllo</h3>
           <ul><li>Anagrafica completa e stato del cliente</li><li>Foto del negozio o del cliente</li><li>Posizione su mappa, con coordinate correggibili</li><li>Elenco con ricerca e ordinamento</li></ul></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="02_scheda_cliente"><img src="img/02_scheda_cliente.webp" alt="Scheda cliente di IntegroAgents con dati, foto e posizione" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph"><img class="shot" src="img/02_scheda_cliente.webp" alt="Scheda cliente di IntegroAgents con dati, foto e posizione" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="feat flip rv">
         <div><h3>Fatturato e provvigioni per mandante</h3>
           <ul><li>Ordini con data, fatturato per azienda e per anno</li><li>Provvigioni calcolate per ogni mandante</li><li>Confronto con gli anni precedenti e grafico</li><li>Storico fatturati: inserisci in un colpo solo lo storico di tutti i clienti per anno e azienda <span class="new">NOVITÀ</span></li><li>Obiettivi con barra di avanzamento</li></ul></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="01_storico"><img src="img/01_storico.webp" alt="Storico fatturati per cliente, anno e azienda mandante" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph"><img class="shot" src="img/01_storico.webp" alt="Storico fatturati per cliente, anno e azienda mandante" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="mid-cta rv"><a class="btn" href="https://play.google.com/store/apps/details?id=com.integroagents.crm&referrer=utm_source%3Dlanding%26utm_medium%3Dfunzionalita%26utm_campaign%3Dintegroagents" target="_blank" rel="noopener">Scarica gratis su Google Play</a></div>
@@ -334,13 +335,13 @@ footer .nw img{height:46px;width:auto;margin-top:6px}
       <div class="feat rv">
         <div><h3>Mappa e giro visita <span class="premium">PREMIUM</span></h3>
           <ul><li>Tutti i clienti sulla mappa del tuo territorio</li><li>Il giro visita calcola da solo il percorso più corto dalla tua posizione GPS, anche offline</li><li>Filtro "solo da visitare" e tasto "Fatta" a ogni tappa</li><li>Archivio dei giri da ripetere</li></ul></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="07_giro_visita"><img src="img/07_giro_visita.webp" alt="Giro visita con le tappe ordinate dal cliente più vicino" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph"><img class="shot" src="img/03_mappa.webp" alt="Mappa con tutti i clienti colorati per stato" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="feat flip rv">
         <div><h3>Semaforo promemoria visite <span class="premium">PREMIUM</span></h3>
           <p style="color:var(--mut);margin:12px 0 0">Ogni cliente ha un colore in base a quanto tempo è passato dall'ultima visita: <strong style="color:var(--ver)">verde</strong>, <strong style="color:var(--ora)">giallo</strong>, <strong style="color:var(--ros)">rosso</strong>. Non perdi più un cliente per dimenticanza.</p></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="06_clienti"><img src="img/06_clienti.webp" alt="Elenco clienti con il semaforo delle visite" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph"><img class="shot" src="img/06_clienti.webp" alt="Elenco clienti con il semaforo delle visite" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="mid-cta rv"><a class="btn" href="https://play.google.com/store/apps/details?id=com.integroagents.crm&referrer=utm_source%3Dlanding%26utm_medium%3Dfunzionalita2%26utm_campaign%3Dintegroagents" target="_blank" rel="noopener">Scarica gratis su Google Play</a></div>
@@ -348,13 +349,13 @@ footer .nw img{height:46px;width:auto;margin-top:6px}
       <div class="feat rv">
         <div><h3>Spese, agenda e to-do</h3>
           <ul><li>Spese in 18 categorie: carburante, pedaggi, pranzi e altre</li><li>Agenda degli appuntamenti</li><li>To-Do per richiami, preventivi e cose da non dimenticare</li></ul></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="05_spese"><img src="img/05_spese.webp" alt="Spese di lavoro divise per categoria" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph duo"><img class="shot" src="img/05_spese.webp" alt="Spese del mese divise per categoria" width="720" height="1280" loading="lazy"><img class="shot" src="img/08_todo.webp" alt="Cose da fare con priorità e scadenze" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="feat flip rv">
         <div><h3>Dashboard e backup Excel</h3>
           <ul><li>Totale di tutti i marchi e fatturato del mese per azienda</li><li>Classifica clienti e obiettivi</li><li>Backup ed esportazione in Excel quando vuoi</li><li>Layout ottimizzato anche per tablet</li></ul></div>
-        <div class="ph"><div class="phone sm"><div class="screen" data-name="03_mappa"><img src="img/03_mappa.webp" alt="Mappa con tutti i clienti sul territorio" width="1080" height="2340" loading="lazy" onerror="var f=this.closest('.feat');this.closest('.ph').remove();f.classList.add('solo')"></div></div></div>
+        <div class="ph"><img class="shot" src="img/04_home.webp" alt="Home di IntegroAgents con clienti, visite di oggi e azioni rapide" width="720" height="1280" loading="lazy"></div>
       </div>
 
       <div class="mid-cta rv"><a class="btn" href="https://play.google.com/store/apps/details?id=com.integroagents.crm&referrer=utm_source%3Dlanding%26utm_medium%3Dfunzionalita3%26utm_campaign%3Dintegroagents" target="_blank" rel="noopener">Scarica gratis su Google Play</a></div>
