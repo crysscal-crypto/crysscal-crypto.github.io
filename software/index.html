@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=20261207c">
+<link rel="stylesheet" href="/assets/style.css?v=20261207d">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Software di Nightwave Studio","url":"https://nightwavestudio.it/software/",
  "breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nightwavestudio.it/"},{"@type":"ListItem","position":2,"name":"Software","item":"https://nightwavestudio.it/software/"}]},
@@ -39,7 +39,7 @@
     <button class="hamburger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu">☰</button>
     <nav class="menu" id="menu" aria-label="Menu principale">
       <a href="/software/">Software</a>
-      <a href="/software/integroagents/">IntegroAgents</a>
+      <a href="/#aree">Aree</a>
       <a href="/#studio">Lo studio</a>
       <a href="/#contatti">Contatti</a>
       <a href="/software/" class="bottone piccolo">Scopri le app</a>
@@ -56,19 +56,21 @@
         <nav class="briciole" aria-label="Percorso"><a href="/">Home</a> › Software</nav>
         <p class="occhiello"><i></i>Catalogo</p>
         <h1 style="font-size:clamp(36px,5.4vw,64px);margin-bottom:14px">Tutti i <span class="gradiente">software</span></h1>
-        <p class="intro-sez">Il catalogo completo di Nightwave Studio: app Android su Google Play, programmi per Windows e servizi web. Ogni software ha la sua pagina con funzioni, punti di forza e link per scaricarlo.</p>
+        <p class="intro-sez">Il catalogo completo di Nightwave Studio: app Android su Google Play, programmi per Windows e servizi web. Ogni software ha la sua pagina con funzioni, punti di forza e link per scaricarlo. Scegli un'area.</p>
       </div>
 
-      <div class="filtri appare" role="group" aria-label="Filtra per piattaforma">
-        <button type="button" data-filtro="tutte" aria-pressed="true">Tutte</button>
-        <button type="button" data-filtro="android" aria-pressed="false">Android</button>
-        <button type="button" data-filtro="windows" aria-pressed="false">Windows</button>
-        <button type="button" data-filtro="web" aria-pressed="false">Web</button>
-      </div>
-
-      <div class="griglia">
-
-        <article class="scheda appare" data-tipo="android">
+      <nav class="salti appare" aria-label="Aree">
+        <a href="#agenti" style="--c:#22e4ff">Agenti di commercio</a>
+        <a href="#musica" style="--c:#ff4fd8">Musica e radio</a>
+        <a href="#auto" style="--c:#ff5a3c">Auto e motori</a>
+        <a href="#sicurezza" style="--c:#2fe08a">Sicurezza</a>
+        <a href="#pc" style="--c:#a24bff">Strumenti per PC</a>
+      </nav>
+      <div class="sez-area" id="agenti" style="--c:#22e4ff">
+        <h2>Agenti di commercio</h2>
+        <p class="intro-sez">Strumenti per chi vende sul campo e lavora con più mandanti.</p>
+        <div class="griglia">
+<article class="scheda appare">
           <div class="testa">
             <img class="icona" src="/assets/app/integroagents.webp" alt="Icona IntegroAgents" width="62" height="62" loading="lazy">
             <div><h3>IntegroAgents</h3><div class="tipo">Android · Business</div></div>
@@ -79,8 +81,13 @@
             <a href="https://play.google.com/store/apps/details?id=com.integroagents.crm" class="bottone piccolo vuoto" target="_blank" rel="noopener">Google Play</a>
           </div>
         </article>
-
-        <article class="scheda appare" data-tipo="android">
+        </div>
+      </div>
+      <div class="sez-area" id="musica" style="--c:#ff4fd8">
+        <h2>Musica e radio</h2>
+        <p class="intro-sez">Radio da tutto il mondo e musica sempre con te.</p>
+        <div class="griglia">
+<article class="scheda appare">
           <div class="testa">
             <img class="icona" src="/assets/app/myvibeon.webp" alt="Icona My VibeOn" width="62" height="62" loading="lazy">
             <div><h3>My VibeOn</h3><div class="tipo">Android · Musica</div></div>
@@ -90,8 +97,13 @@
             <a href="https://play.google.com/store/apps/details?id=com.cristian.vibeon" class="bottone piccolo" target="_blank" rel="noopener">Google Play</a>
           </div>
         </article>
-
-        <article class="scheda appare" data-tipo="android">
+        </div>
+      </div>
+      <div class="sez-area" id="auto" style="--c:#ff5a3c">
+        <h2>Auto e motori</h2>
+        <p class="intro-sez">App per chi guida: risparmio sul carburante e gestione dei veicoli.</p>
+        <div class="griglia">
+<article class="scheda appare">
           <div class="testa">
             <img class="icona" src="/assets/app/subito-carburanti.webp" alt="Icona Subito Carburanti" width="62" height="62" loading="lazy">
             <div><h3>Subito Carburanti</h3><div class="tipo">Android · Auto</div></div>
@@ -99,8 +111,7 @@
           <p>Trova il distributore più conveniente vicino a te: prezzi aggiornati di benzina, diesel, GPL e metano su mappa.</p>
           <div class="piede"><span class="etichetta">Presto su Google Play</span></div>
         </article>
-
-        <article class="scheda appare" data-tipo="android">
+<article class="scheda appare">
           <div class="testa">
             <img class="icona" src="/assets/app/garagebook.webp" alt="Icona Garage Book" width="62" height="62" loading="lazy">
             <div><h3>Garage Book</h3><div class="tipo">Android · Auto e moto</div></div>
@@ -108,8 +119,13 @@
           <p>Il libretto digitale dei tuoi veicoli: manutenzioni, scadenze e spese sempre sotto controllo.</p>
           <div class="piede"><span class="etichetta">Presto su Google Play</span></div>
         </article>
-
-        <article class="scheda appare" data-tipo="web">
+        </div>
+      </div>
+      <div class="sez-area" id="sicurezza" style="--c:#2fe08a">
+        <h2>Sicurezza</h2>
+        <p class="intro-sez">Proteggi i tuoi dispositivi scegliendo la soluzione giusta.</p>
+        <div class="griglia">
+<article class="scheda appare">
           <div class="testa">
             <img class="icona" src="/assets/app/antivirusscout.webp" alt="Icona AntivirusScout" width="62" height="62" loading="lazy">
             <div><h3>AntivirusScout</h3><div class="tipo">Web · Sicurezza</div></div>
@@ -119,8 +135,13 @@
             <a href="https://www.antivirusscout.com/" class="bottone piccolo" target="_blank" rel="noopener">Visita il sito</a>
           </div>
         </article>
-
-        <article class="scheda appare" data-tipo="windows">
+        </div>
+      </div>
+      <div class="sez-area" id="pc" style="--c:#a24bff">
+        <h2>Strumenti per PC</h2>
+        <p class="intro-sez">Programmi per Windows semplici e potenti.</p>
+        <div class="griglia">
+<article class="scheda appare">
           <div class="testa">
             <div class="icona" style="background:linear-gradient(135deg,#22e4ff,#3b5bff);display:grid;place-items:center;font:800 22px Archivo,sans-serif" aria-hidden="true">PC</div>
             <div><h3>PC Nuovo</h3><div class="tipo">Windows · Pulizia · Gratis</div></div>
@@ -130,8 +151,7 @@
             <a href="https://www.antivirusscout.com/" class="bottone piccolo" target="_blank" rel="noopener">Scarica gratis</a>
           </div>
         </article>
-
-        <article class="scheda appare" data-tipo="windows">
+<article class="scheda appare">
           <div class="testa">
             <div class="icona" style="background:linear-gradient(135deg,#a24bff,#e04bff);display:grid;place-items:center;font:800 20px Archivo,sans-serif" aria-hidden="true">PDF</div>
             <div><h3>PDF Totale</h3><div class="tipo">Windows · Documenti</div></div>
@@ -139,7 +159,7 @@
           <p>Unisci, dividi, modifica e converti i PDF, con riconoscimento del testo (OCR).</p>
           <div class="piede"><span class="etichetta">In arrivo</span></div>
         </article>
-
+        </div>
       </div>
     </div>
   </section>
@@ -175,6 +195,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=20261207c" defer></script>
+<script src="/assets/site.js?v=20261207d" defer></script>
 </body>
 </html>

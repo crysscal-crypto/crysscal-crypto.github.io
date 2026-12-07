@@ -204,3 +204,37 @@ section{padding:96px 0;position:relative}
   section{padding:68px 0}
   .numeri{gap:22px}
 }
+
+/* Aree tematiche: ogni area ha la sua identità di colore */
+.aree{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.area{--c:#22e4ff;--c2:#3b5bff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-height:260px;
+  padding:30px;border-radius:24px;border:1px solid rgba(255,255,255,.08);color:var(--testo);
+  background:radial-gradient(420px 260px at 100% 0,color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),
+             radial-gradient(360px 240px at 0 100%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%),#080a16;
+  transition:transform .35s,border-color .35s,box-shadow .35s}
+.area:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 26px 70px -28px var(--c)}
+.area .cat{font:700 12px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.area h3{font-size:26px}
+.area p{margin:0;color:var(--tenue);font-size:15px}
+.area .icone{display:flex;gap:10px;margin-top:auto}
+.area .icone img,.area .icone span{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.area .icone span{display:grid;place-items:center;font:800 16px Archivo,sans-serif;background:linear-gradient(135deg,var(--c),var(--c2))}
+.area .vai{position:absolute;right:26px;bottom:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font-size:20px;transition:transform .3s}
+.area:hover .vai{transform:translateX(4px)}
+.area.agenti{--c:#22e4ff;--c2:#3b5bff}
+.area.musica{--c:#ff4fd8;--c2:#8b5cff}
+.area.auto{--c:#ff5a3c;--c2:#ffb020}
+.area.sicurezza{--c:#2fe08a;--c2:#2f7bff}
+.area.pc{--c:#a24bff;--c2:#22e4ff}
+
+/* Sezioni del catalogo per area */
+.sez-area{padding:56px 0 10px;scroll-margin-top:90px}
+.sez-area h2{display:flex;align-items:center;gap:14px;font-size:clamp(26px,3.4vw,36px)}
+.sez-area h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
+.sez-area .intro-sez{margin-bottom:26px}
+.sez-area .scheda:hover{box-shadow:0 24px 60px -24px var(--c)}
+.salti{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.salti a{font:600 14px Archivo,sans-serif;color:var(--testo);background:var(--carta);border:1px solid var(--linea);padding:10px 18px;border-radius:30px}
+.salti a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:middle}
+.salti a:hover{border-color:var(--c)}
