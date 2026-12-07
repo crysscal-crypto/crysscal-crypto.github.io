@@ -176,8 +176,9 @@ section{padding:84px 0}
 .step p{margin:6px 0 0;color:var(--mut)}
 
 /* galleria */
-.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;-webkit-overflow-scrolling:touch}
-.gal .shot{flex:0 0 240px;scroll-snap-align:center}
+.gal{display:flex;justify-content:safe center;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;-webkit-overflow-scrolling:touch}
+.gal .shot{flex:0 0 auto;width:230px;min-width:0;scroll-snap-align:center}
+@media(max-width:600px){.gal .shot{width:68vw}}
 .shot{border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(255,47,214,.6);height:auto}
 .hero-shot{position:relative;width:300px}
 @media(max-width:900px){.hero-shot{width:230px}}
@@ -326,10 +327,8 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
       <div class="rev"><span class="tag" data-i="gTag">Screenshot</span>
       <h2 data-i="gH">Guarda <span class="g">com'è fatta</span></h2></div>
       <div class="gal" tabindex="0" aria-label="Galleria screenshot">
-        <img class="shot" src="screenshot-player.webp" alt="Player con equalizzatore animato e registrazione della radio" width="1080" height="1920" loading="lazy">
         <img class="shot" src="screenshot-dj.webp" alt="DJ Mode con due deck, pitch e crossfader" width="1080" height="1920" loading="lazy">
         <img class="shot" src="screenshot-automix.webp" alt="Automix: passaggi sfumati tra i brani salvati sul telefono" width="1080" height="1920" loading="lazy">
-        <img class="shot" src="screenshot-car.webp" alt="Car Mode con pulsanti grandi, compatibile con Android Auto" width="1080" height="1920" loading="lazy">
         <img class="shot" src="screenshot-workout.webp" alt="Workout: tracking di camminata, corsa e bici con la musica" width="1080" height="1920" loading="lazy">
       </div>
     </div>
