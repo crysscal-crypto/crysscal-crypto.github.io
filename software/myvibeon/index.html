@@ -48,7 +48,7 @@
       "installUrl": "https://play.google.com/store/apps/details?id=com.cristian.vibeon",
       "image": "https://nightwavestudio.it/software/myvibeon/logo.webp",
       "inLanguage": "en",
-      "featureList": ["Radio online da tutto il mondo", "Riproduzione MP3 dal telefono con playlist e coda", "DJ Mode", "Automix", "Registrazione radio", "Tracking allenamento con GPS e calorie", "Sleep timer", "Screensaver ambient", "Ascolto in background e a schermo spento", "Compatibile con Android Auto"],
+      "featureList": ["Radio online da tutto il mondo", "Riproduzione MP3 dal telefono con playlist e coda", "DJ Mode", "Automix", "Registrazione radio", "Tracking allenamento con GPS e calorie", "Sleep timer", "Screensaver ambient", "Podcast di 22 paesi e DJ mix", "Ascolto in background e a schermo spento", "Compatibile con Android Auto"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@id": "https://nightwavestudio.it/#org" },
       "publisher": { "@id": "https://nightwavestudio.it/#org" }
@@ -60,7 +60,7 @@
       "url": "https://nightwavestudio.it/",
       "logo": "https://nightwavestudio.it/assets/icon-512.png",
       "address": { "@type": "PostalAddress", "addressLocality": "Carpi", "addressRegion": "MO", "addressCountry": "IT" },
-      "sameAs": ["https://www.instagram.com/myvibeon/", "https://www.facebook.com/61594177524867", "https://myvibeon.com"]
+      "sameAs": ["https://www.instagram.com/myvibeon/", "https://www.facebook.com/profile.php?id=61594177524867", "https://myvibeon.com"]
     },
     {
       "@type": "BreadcrumbList",
@@ -177,7 +177,10 @@ section{padding:84px 0}
 
 /* galleria */
 .gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px;-webkit-overflow-scrolling:touch}
-.gal .phone{flex:0 0 220px;scroll-snap-align:center}
+.gal .shot{flex:0 0 240px;scroll-snap-align:center}
+.shot{border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(255,47,214,.6);height:auto}
+.hero-shot{position:relative;width:300px}
+@media(max-width:900px){.hero-shot{width:230px}}
 .gal::-webkit-scrollbar{height:8px}.gal::-webkit-scrollbar-thumb{background:var(--vio);border-radius:8px}
 
 /* momenti */
@@ -275,10 +278,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
       </div>
       <div class="stage" aria-hidden="true">
         <canvas class="ring" id="ring" width="1040" height="1040"></canvas>
-        <div class="phone"><div class="screen">
-          <!-- Sostituisci con: <img src="screenshot-home.png" alt="Schermata principale di My VibeOn" width="1080" height="2340"> -->
-          <div><img class="ph-logo" src="logo.webp" alt=""><strong>My VibeOn</strong><br>screenshot-home.png</div>
-        </div></div>
+        <img class="shot hero-shot" src="screenshot-home.webp" alt="Schermata Home di My VibeOn con radio in diretta e scorciatoie" width="1080" height="1920" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -291,7 +291,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
     <div class="w">
       <div class="rev"><span class="tag" data-i="fTag">Funzioni</span>
       <h2 data-i="fH">Tutto quello che ti serve <span class="g">per ascoltare</span></h2>
-      <p class="intro" data-i="fI">Dieci motivi per cui My VibeOn diventa l'unica app musicale che apri ogni giorno.</p></div>
+      <p class="intro" data-i="fI">Undici motivi per cui My VibeOn diventa l'unica app musicale che apri ogni giorno.</p></div>
       <div class="grid">
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="f1t">Il mondo in tasca</h3><p data-i="f1d">Migliaia di radio in diretta da ogni paese. Cerchi per nome, genere o nazione, salvi le preferite e scopri le stazioni di tendenza.</p></article>
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i="f2t">La tua musica, sempre</h3><p data-i="f2d">Ascolti gli MP3 salvati sul telefono, crei playlist e gestisci la coda. Senza consumare dati.</p></article>
@@ -301,6 +301,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M7 21l3-6 3 2v4M10 15l1-5 4 3 3-1"/></svg></div><h3 data-i="f6t">Allenati con la musica</h3><p data-i="f6d">Tracking dell'allenamento con attività, GPS e calorie, mentre la musica non si ferma mai.</p></article>
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></div><h3 data-i="f7t">Sleep timer</h3><p data-i="f7d">Ti addormenti con la tua radio preferita: si spegne da sola quando decidi tu.</p></article>
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3 data-i="f8t">Screensaver ambient</h3><p data-i="f8d">Lo schermo si anima a tempo di musica, con copertina, nome della radio e orologio. Perfetto sul comodino o sulla scrivania.</p></article>
+        <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div><h3 data-i="fpt">Podcast e DJ Mix</h3><p data-i="fpd">I podcast più ascoltati di 22 paesi e tanti DJ mix, con la ripresa dal punto in cui eri rimasto.</p></article>
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="f9t">Anche a schermo spento</h3><p data-i="f9d">Continui ad ascoltare in background mentre usi altre app o con il telefono in tasca.</p></article>
         <article class="card rev"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-6h-11zM7 11l1.5-4h7L17 11"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div><h3><span data-i="f10t">In auto</span><span class="bonus">Bonus</span></h3><p data-i="f10d">Compatibile con Android Auto: radio e musica ti seguono anche in viaggio.</p></article>
       </div>
@@ -325,12 +326,11 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
       <div class="rev"><span class="tag" data-i="gTag">Screenshot</span>
       <h2 data-i="gH">Guarda <span class="g">com'è fatta</span></h2></div>
       <div class="gal" tabindex="0" aria-label="Galleria screenshot">
-        <!-- Sostituisci ogni segnaposto con <img src="NOME.png" alt="descrizione" width="1080" height="2340" loading="lazy"> -->
-        <div class="phone"><div class="screen">screenshot-radio.png</div></div>
-        <div class="phone"><div class="screen">screenshot-player.png</div></div>
-        <div class="phone"><div class="screen">screenshot-dj.png</div></div>
-        <div class="phone"><div class="screen">screenshot-workout.png</div></div>
-        <div class="phone"><div class="screen">screenshot-screensaver.png</div></div>
+        <img class="shot" src="screenshot-player.webp" alt="Player con equalizzatore animato e registrazione della radio" width="1080" height="1920" loading="lazy">
+        <img class="shot" src="screenshot-dj.webp" alt="DJ Mode con due deck, pitch e crossfader" width="1080" height="1920" loading="lazy">
+        <img class="shot" src="screenshot-automix.webp" alt="Automix: passaggi sfumati tra i brani salvati sul telefono" width="1080" height="1920" loading="lazy">
+        <img class="shot" src="screenshot-car.webp" alt="Car Mode con pulsanti grandi, compatibile con Android Auto" width="1080" height="1920" loading="lazy">
+        <img class="shot" src="screenshot-workout.webp" alt="Workout: tracking di camminata, corsa e bici con la musica" width="1080" height="1920" loading="lazy">
       </div>
     </div>
   </section>
@@ -408,7 +408,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
       <h2 data-i="soH">Seguici <span class="g">sui social</span></h2>
       <div class="social" style="margin-top:20px">
         <a href="https://www.instagram.com/myvibeon/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram</a>
-        <a href="https://www.facebook.com/61594177524867" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>Facebook</a>
+        <a href="https://www.facebook.com/profile.php?id=61594177524867" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>Facebook</a>
         <a href="https://myvibeon.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>myvibeon.com</a>
       </div>
     </div>
@@ -460,7 +460,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
     hSub:'Thousands of live radio stations from all over the world, your own music, DJ Mode and Automix in one app. Listen in the background, with the screen off and even in your car.',
     qr:'Scan with your phone<br>to get the app',qr2:'On a computer? Scan the QR<br>with your phone',
     trust:'<span>Free</span><span>Thousands of stations</span><span>Android</span><span>No sign-up required</span>',
-    fTag:'Features',fH:'Everything you need <span class="g">to listen</span>',fI:'Ten reasons why My VibeOn becomes the only music app you open every day.',
+    fTag:'Features',fH:'Everything you need <span class="g">to listen</span>',fI:'Eleven reasons why My VibeOn becomes the only music app you open every day.',
     f1t:'The world in your pocket',f1d:'Thousands of live stations from every country. Search by name, genre or country, save favourites and discover trending stations.',
     f2t:'Your music, always',f2d:'Play the MP3s saved on your phone, build playlists and manage the queue. No data used.',
     f3t:'DJ Mode',f3d:'Mix tracks like a real DJ and give your night the beat you want.',
@@ -469,7 +469,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
     f6t:'Work out with music',f6d:'Workout tracking with activity, GPS and calories, while the music never stops.',
     f7t:'Sleep timer',f7d:'Fall asleep to your favourite station: it turns off by itself when you decide.',
     f8t:'Ambient screensaver',f8d:'The screen comes alive with the music: cover art, station name and clock. Perfect on your nightstand or desk.',
-    f9t:'Even with the screen off',f9d:'Keep listening in the background while using other apps or with your phone in your pocket.',
+    fpt:'Podcasts and DJ mixes',fpd:'Top podcasts from 22 countries and plenty of DJ mixes, resuming right where you left off.',f9t:'Even with the screen off',f9d:'Keep listening in the background while using other apps or with your phone in your pocket.',
     f10t:'In the car',f10d:'Android Auto compatible: radio and music follow you on the road.',
     sTag:'How it works',sH:'Ready in <span class="g">three steps</span>',s1t:'Download',s1d:'Install My VibeOn for free from Google Play. No sign-up required.',
     s2t:'Choose',s2d:'A radio station from anywhere in the world, or the music on your phone.',s3t:'Mix, record, work out',s3d:'Turn on DJ Mode or Automix, record live radio, start your workout.',
