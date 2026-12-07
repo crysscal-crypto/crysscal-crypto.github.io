@@ -160,6 +160,8 @@ section{padding:clamp(48px,7vw,76px) 0}
 
 /* fiducia */
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:18px 16px;font-size:14px;border-block:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600}
+.banner{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(255,47,214,.55)}
+.banner-link{display:block}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
 
@@ -294,7 +296,13 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
   </section>
 
   <div class="trust" data-i-html="trust">
-    <span>Gratis</span><span>Migliaia di radio</span><span>Android</span><span>Nessuna registrazione obbligatoria</span>
+    <span>Gratis</span><span>Oltre 40.000 radio</span><span>Android</span><span>Nessuna registrazione obbligatoria</span>
+  </div>
+
+  <div class="w" style="padding-top:44px">
+    <a class="banner-link play" data-pos="banner" href="https://play.google.com/store/apps/details?id=com.cristian.vibeon&referrer=utm_source%3Dlanding%26utm_medium%3Dweb%26utm_campaign%3Dlanding_it" target="_blank" rel="noopener">
+      <img class="banner rev" src="banner.webp" alt="My VibeOn: tutta la musica, ovunque tu sia. Oltre 40.000 radio da tutto il mondo, gratis su Google Play" width="1600" height="667" loading="lazy">
+    </a>
   </div>
 
   <section id="funzioni">
@@ -473,7 +481,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
     dl:'Free download',back:'All software',hTag:'Free Android app · 100% free',h1a:'Radio, music and DJ.',h1b:'The music never stops.',
     hSub:'<strong>Free for Android.</strong> Thousands of live radio stations from all over the world, your own music, DJ Mode and Automix in one app. Listen in the background, with the screen off and even in your car.',
     qr:'Scan with your phone<br>to get the app',qr2:'On a computer? Scan the QR<br>with your phone',
-    trust:'<span>Free</span><span>Thousands of stations</span><span>Android</span><span>No sign-up required</span>',
+    trust:'<span>Free</span><span>40,000+ stations</span><span>Android</span><span>No sign-up required</span>',
     fTag:'Features',fH:'Everything you need <span class="g">to listen</span>',fI:'Eleven reasons why My VibeOn becomes the only music app you open every day.',
     f1t:'The world in your pocket',f1d:'Thousands of live stations from every country. Search by name, genre or country, save favourites and discover trending stations.',
     f2t:'Your music, always',f2d:'Play the MP3s saved on your phone, build playlists and manage the queue. No data used.',
@@ -536,6 +544,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
   var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   function links(){
     document.querySelectorAll('a.play').forEach(function(a){
+      if(isIOS&&a.classList.contains('banner-link')){a.href='https://myvibeon.com';return;}
       if(isIOS){
         a.href='https://myvibeon.com';
         if(a.classList.contains('badge')){a.classList.remove('badge');a.classList.add('btn');a.innerHTML='';}
