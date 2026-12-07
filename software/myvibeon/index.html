@@ -123,6 +123,10 @@ section{padding:84px 0}
 .brand{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font-weight:700;font-size:18px}
 .brand img{width:42px;height:42px;border-radius:50%}
 .top-r{display:flex;align-items:center;gap:10px}
+.top-l{display:flex;align-items:center;gap:14px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:12px}
+.back:hover{color:var(--txt);border-color:var(--cia)}
+@media(max-width:600px){.back [data-i="back"]{display:none}.back{padding:8px 11px}.brand{font-size:16px}.brand img{width:36px;height:36px}}
 .lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .lang button{background:transparent;color:var(--mut);border:0;padding:9px 11px;font:600 13px Poppins,sans-serif;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--grad);color:#fff}
@@ -251,7 +255,10 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
 
 <header class="top">
   <div class="w">
-    <a class="brand" href="#top"><img src="logo.webp" alt="Logo My VibeOn" width="42" height="42">My VibeOn</a>
+    <div class="top-l">
+      <a class="back" href="/software/" aria-label="Torna a tutti i software"><span aria-hidden="true">←</span> <span data-i="back">Tutti i software</span></a>
+      <a class="brand" href="#top"><img src="logo.webp" alt="Logo My VibeOn" width="42" height="42">My VibeOn</a>
+    </div>
     <div class="top-r">
       <div class="lang" role="group" aria-label="Lingua / Language">
         <button type="button" data-lang="it" aria-pressed="true">IT</button>
@@ -446,7 +453,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
 
   /* ===== Lingua ===== */
   var EN={
-    dl:'Free download',hTag:'Free Android app · 100% free',h1a:'Radio, music and DJ.',h1b:'The music never stops.',
+    dl:'Free download',back:'All software',hTag:'Free Android app · 100% free',h1a:'Radio, music and DJ.',h1b:'The music never stops.',
     hSub:'<strong>Free for Android.</strong> Thousands of live radio stations from all over the world, your own music, DJ Mode and Automix in one app. Listen in the background, with the screen off and even in your car.',
     qr:'Scan with your phone<br>to get the app',qr2:'On a computer? Scan the QR<br>with your phone',
     trust:'<span>Free</span><span>Thousands of stations</span><span>Android</span><span>No sign-up required</span>',
