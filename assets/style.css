@@ -93,8 +93,8 @@ section{padding:96px 0;position:relative}
 .vetrina{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 @media(max-width:900px){.vetrina{grid-template-columns:1fr}}
 .vetrina .immagine{position:relative;border-radius:var(--raggio);overflow:hidden;border:1px solid var(--linea);
-  box-shadow:0 30px 80px -30px rgba(59,91,255,.6);aspect-ratio:1200/628;transition:transform .5s}
-.vetrina .immagine img{width:100%;height:100%;object-fit:cover}
+  box-shadow:0 30px 80px -30px rgba(59,91,255,.6);transition:transform .5s;align-self:center}
+.vetrina .immagine img{width:100%;height:auto}
 .vetrina .immagine:hover{transform:translateY(-4px)}
 .punti{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
 .punti li{display:flex;gap:12px;color:var(--tenue)}
