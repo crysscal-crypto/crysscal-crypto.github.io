@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ciano);outline-offs
 .testata{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   background:rgba(3,4,10,.6);border-bottom:1px solid var(--linea)}
 .testata .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.marchio img{height:44px;width:auto}
+.marchio img{height:54px;width:auto}
 .menu{display:flex;align-items:center;gap:26px}
 .menu a{color:var(--tenue);font-weight:500;font-size:15px;transition:color .2s}
 .menu a:hover{color:var(--testo)}
@@ -90,11 +90,12 @@ section{padding:96px 0;position:relative}
 @keyframes nastro{to{transform:translateX(-50%)}}
 
 /* Vetrina principale */
-.vetrina{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.vetrina{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 @media(max-width:900px){.vetrina{grid-template-columns:1fr}}
-.vetrina .immagine{border-radius:var(--raggio);overflow:hidden;border:1px solid var(--linea);
-  box-shadow:0 30px 80px -30px rgba(59,91,255,.6);transform:perspective(1000px) rotateY(-6deg);transition:transform .6s}
-.vetrina .immagine:hover{transform:perspective(1000px) rotateY(0)}
+.vetrina .immagine{position:relative;border-radius:var(--raggio);overflow:hidden;border:1px solid var(--linea);
+  box-shadow:0 30px 80px -30px rgba(59,91,255,.6);aspect-ratio:1200/628;transition:transform .5s}
+.vetrina .immagine img{width:100%;height:100%;object-fit:cover}
+.vetrina .immagine:hover{transform:translateY(-4px)}
 .punti{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
 .punti li{display:flex;gap:12px;color:var(--tenue)}
 .punti li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:2px;
@@ -139,7 +140,7 @@ section{padding:96px 0;position:relative}
 .piede-sito{border-top:1px solid var(--linea);padding:56px 0 40px;color:var(--tenue);font-size:14.5px}
 .piede-sito .colonne{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
 @media(max-width:760px){.piede-sito .colonne{grid-template-columns:1fr}}
-.piede-sito img{height:52px;width:auto;margin-bottom:14px}
+.piede-sito img{height:64px;width:auto;margin-bottom:14px}
 .piede-sito h4{font:700 14px Archivo,sans-serif;color:var(--testo);margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase}
 .piede-sito ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .piede-sito a{color:var(--tenue)}
