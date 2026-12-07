@@ -180,8 +180,8 @@ section{padding:84px 0}
 .gal .shot{flex:0 0 auto;width:190px;min-width:0;scroll-snap-align:center}
 @media(max-width:600px){.gal .shot{width:52vw}}
 .shot{border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(255,47,214,.6);height:auto}
-.hero-shot{position:relative;width:250px}
-@media(max-width:900px){.hero-shot{width:190px}}
+.hero-logo{position:relative;width:250px;border-radius:50%;filter:drop-shadow(0 0 40px rgba(255,47,214,.5))}
+@media(max-width:900px){.hero-logo{width:180px}}
 .gal::-webkit-scrollbar{height:8px}.gal::-webkit-scrollbar-thumb{background:var(--vio);border-radius:8px}
 
 /* momenti */
@@ -279,7 +279,7 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
       </div>
       <div class="stage" aria-hidden="true">
         <canvas class="ring" id="ring" width="1040" height="1040"></canvas>
-        <img class="shot hero-shot" src="screenshot-home.webp" alt="Schermata Home di My VibeOn con radio in diretta e scorciatoie" width="1080" height="1920" fetchpriority="high">
+        <img class="hero-logo" src="logo.webp" alt="Logo di My VibeOn" width="512" height="512" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -322,17 +322,8 @@ footer a{color:var(--mut)}footer a:hover{color:var(--cia)}
     </div>
   </section>
 
-  <section id="screenshot">
-    <div class="w">
-      <div class="rev"><span class="tag" data-i="gTag">Screenshot</span>
-      <h2 data-i="gH">Guarda <span class="g">com'è fatta</span></h2></div>
-      <div class="gal" tabindex="0" aria-label="Galleria screenshot">
-        <img class="shot" src="screenshot-dj.webp" alt="DJ Mode con due deck, pitch e crossfader" width="1080" height="1920" loading="lazy">
-        <img class="shot" src="screenshot-automix.webp" alt="Automix: passaggi sfumati tra i brani salvati sul telefono" width="1080" height="1920" loading="lazy">
-        <img class="shot" src="screenshot-workout.webp" alt="Workout: tracking di camminata, corsa e bici con la musica" width="1080" height="1920" loading="lazy">
-      </div>
-    </div>
-  </section>
+  <!-- GALLERIA SCREENSHOT: da reinserire quando ci sono screenshot senza loghi/nomi di radio e artisti reali.
+  <section id="screenshot"> ... </section> -->
 
   <section>
     <div class="w">
